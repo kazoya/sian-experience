@@ -55,9 +55,12 @@ Last updated: 2026-12-06 (local build verified)
 - `npm run build` passes with `SIAN_DEMO_MODE=true`.  
 - Manual E2E, a11y audit, security pen-test: **pending owner credentials / staging**.
 
-## Phase 9 — Deployment ⏸ STOP
+## Phase 9 — Deployment ✅ (pilot)
 
-Blocked until owner approval: Vercel project link, production env secrets, public domain, legal sign-off.
+- GitHub: https://github.com/kazoya/sian-experience (`master`)  
+- Vercel: **muqasa/sian-experience** → https://sian-experience.vercel.app  
+- Env (production): `SIAN_DEMO_MODE=true`, `AUTH_SECRET`, `SIAN_APP_URL`, `NEXTAUTH_URL`  
+- **Still pending:** Neon `DATABASE_URL`, Google OAuth, Forms webhook secret, custom domain, legal sign-off.
 
 ## Stop line (credentials)
 

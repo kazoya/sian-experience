@@ -16,7 +16,15 @@ npm install
 npm run dev
 ```
 
-Open:
+**Production (Vercel):**
+
+- https://sian-experience.vercel.app/ar  
+- Sample demo: https://sian-experience.vercel.app/ar/sample/demo-token-pilot-001-a  
+- Admin (demo mode): https://sian-experience.vercel.app/ar/admin  
+
+**GitHub:** https://github.com/kazoya/sian-experience
+
+**Local:**
 
 - Arabic home: http://localhost:3000/ar  
 - Demo sample landing: http://localhost:3000/ar/sample/demo-token-pilot-001-a  
