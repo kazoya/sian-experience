@@ -1,0 +1,19 @@
+{
+  "name": "SIAN Experience OS",
+  "short_name": "SIAN",
+  "description": "Product sampling, feedback, and community commerce (pilot).",
+  "start_url": "/ar",
+  "display": "standalone",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/products/placeholder-powder.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

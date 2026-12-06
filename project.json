@@ -1,0 +1,30 @@
+{
+  "id": "factory-sian-experience",
+  "name": {
+    "ar": "تجربة سيان",
+    "en": "SIAN Experience OS"
+  },
+  "description": {
+    "ar": "منصة عينات ذكية، تجربة عميل، ومجتمع تجاري — مشروع مصنع ضمن محفظة Factories (RCTC + taste-skill CSS)",
+    "en": "Smart sampling, CX, and community commerce — factory portfolio project (RCTC + taste-skill CSS)"
+  },
+  "status": "active",
+  "priority": 2,
+  "revenue": "pilot",
+  "progress": 45,
+  "tags": [
+    "portfolio-2026",
+    "factory-concept",
+    "sian",
+    "vercel",
+    "neon",
+    "rctc"
+  ],
+  "paths": {
+    "root": "C:\\Factories\\SianExperience",
+    "docs": "C:\\Factories\\SianExperience\\RCTC.md"
+  },
+  "owner": "Suhib Asrawi",
+  "created": "2026-12-06T00:00:00.000Z",
+  "updated": "2026-12-06T00:00:00.000Z"
+}

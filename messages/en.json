@@ -1,0 +1,40 @@
+{
+  "brand": {
+    "name": "SIAN Experience",
+    "slogan": "Try it. Experience it. Share it."
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "community": "Community",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "admin": "Admin"
+  },
+  "home": {
+    "heroTitle": "From free samples to real loyalty",
+    "heroSubtitle": "SIAN Experience connects samples, feedback, and community — with measurable outcomes, not marketing claims.",
+    "ctaProducts": "Browse products",
+    "ctaPilot": "Sample experience"
+  },
+  "sample": {
+    "welcomeTitle": "Welcome to the SIAN experience",
+    "welcomeBody": "Thank you for trying our product. Your feedback helps us improve for you and your family.",
+    "feedback": "Share feedback",
+    "purchase": "WhatsApp purchase inquiry",
+    "testBanner": "Test data — not a live production campaign"
+  },
+  "product": {
+    "rating": "Rating",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "whatsapp": "Order via WhatsApp",
+    "verifiedBadge": "Verified sample recipient",
+    "unverified": "Unverified reviewer"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "placeholder": "Brand assets and prices pending manufacturer approval"
+  }
+}

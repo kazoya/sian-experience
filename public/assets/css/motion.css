@@ -1,0 +1,75 @@
+/* SIAN motion layer — taste-skill rules (see Factories/taqeem handoff motion.css)
+   Expo ease-out, press 140ms, hover 180ms, reveals ~800ms, stagger ≤4, no bounce loops.
+   prefers-reduced-motion → final state immediately. */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-press: 140ms;
+  --t-hover: 180ms;
+  --t-ui: 240ms;
+  --t-reveal: 800ms;
+  --space-section: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+/* Buttons (shadcn slot) */
+[data-slot="button"] {
+  transition:
+    color var(--t-hover) ease,
+    background-color var(--t-hover) ease,
+    border-color var(--t-hover) ease,
+    box-shadow var(--t-ui) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
+}
+
+[data-slot="button"]:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  [data-slot="button"]:hover {
+    transform: translateY(-1px);
+  }
+  [data-slot="button"]:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: var(--t-press);
+  }
+}
+
+.sian-glass {
+  transition:
+    border-color var(--t-hover) ease,
+    background-color var(--t-hover) ease,
+    box-shadow var(--t-ui) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sian-glass:is(.sian-glass-interactive, a, button):hover {
+    border-color: rgb(34 211 238 / 0.35);
+    box-shadow: 0 14px 32px -22px rgb(34 211 238 / 0.45);
+  }
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus, #67e8f9);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--t-reveal) var(--ease-expo),
+      transform var(--t-reveal) var(--ease-expo);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+}
