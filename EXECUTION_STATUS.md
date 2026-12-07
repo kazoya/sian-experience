@@ -1,6 +1,6 @@
 # Execution status journal — SIAN Experience OS
 
-Last updated: 2026-12-06 (local build verified)
+Last updated: 2026-12-07 (community APIs + moderation UI)
 
 ## Phase 0 — Discovery ✅
 
@@ -29,17 +29,20 @@ Last updated: 2026-12-06 (local build verified)
 - Setup guides: `GOOGLE_FORMS_SETUP.md`, `GOOGLE_APPS_SCRIPT_INTEGRATION.md`.  
 - CSV import: documented fallback; dedicated admin upload UI **not yet built**.
 
-## Phase 4 — Community 🟡 (partial)
+## Phase 4 — Community ✅ (pilot)
 
 - Google Auth (Auth.js v5) wired; profile creation on sign-in when DB present.  
-- Reviews schema + display of **approved** reviews on product pages.  
-- Authenticated review compose, comments, helpful votes, reports: **schema ready; UI/API routes next**.
+- `POST /api/reviews` → **pending** moderation; approved-only on product pages.  
+- Demo pilot: compose with `pilotDisplayName` when OAuth not configured + `SIAN_DEMO_MODE=true`.  
+- `POST /api/reviews/[id]/helpful`, `POST /api/reports`.  
+- Admin: `/[locale]/admin/moderation` + moderation APIs.  
+- **Not yet:** threaded comments UI/API (schema exists).
 
 ## Phase 5 — Analytics ✅ (MVP)
 
 - Executive dashboard `/[locale]/admin` with Recharts + KPI cards.  
 - Rule-based AI insights fallback (`src/lib/ai/feedback-analysis.ts`).  
-- CSV/PDF export buttons: **documented; export API not yet implemented**.
+- CSV metrics export: `GET /api/admin/export/metrics` (linked from admin dashboard).
 
 ## Phase 6 — Commerce ✅ (MVP)
 
@@ -60,7 +63,7 @@ Last updated: 2026-12-06 (local build verified)
 - GitHub: https://github.com/kazoya/sian-experience (`master`)  
 - Vercel: **muqasa/sian-experience** → https://sian-experience.vercel.app  
 - Env (production): `SIAN_DEMO_MODE=true`, `AUTH_SECRET`, `SIAN_APP_URL`, `NEXTAUTH_URL`  
-- **Still pending:** Neon `DATABASE_URL`, Google OAuth, Forms webhook secret, custom domain, legal sign-off.
+- **Still pending:** Neon via Vercel Storage (`NEON_VERCEL_SETUP.md`), Google OAuth, Forms webhook secret, custom domain, legal sign-off.
 
 ## Stop line (credentials)
 
@@ -71,4 +74,4 @@ Last updated: 2026-12-06 (local build verified)
 | Google Forms + Apps Script | Owner Google account |
 | `GOOGLE_FORMS_WEBHOOK_SECRET` | Generate at deploy |
 | `SIAN_WHATSAPP_NUMBER` | Manufacturer-approved |
-| Public Vercel deploy | **Not authorized** |
+| Public Vercel deploy | **Live** (pilot alias) |

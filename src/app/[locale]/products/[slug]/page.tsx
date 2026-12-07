@@ -3,8 +3,11 @@ import { setRequestLocale } from "next-intl/server";
 import { getProductBySlug } from "@/lib/services/products";
 import { Badge } from "@/components/ui/badge";
 import { WhatsAppOrderButton } from "@/components/commerce/whatsapp-order-button";
-import { getEnv } from "@/lib/env";
+import { getEnv, isGoogleAuthConfigured } from "@/lib/env";
 import Image from "next/image";
+import { auth } from "@/auth";
+import { ReviewCompose } from "@/components/community/review-compose";
+import { ReviewHelpfulButton } from "@/components/community/review-helpful";
 
 export default async function ProductDetailPage({
   params,
@@ -16,6 +19,9 @@ export default async function ProductDetailPage({
 
   const name = locale === "ar" ? product.nameAr : product.nameEn;
   const env = getEnv();
+  const session = await auth();
+  const allowPilotName =
+    env.SIAN_DEMO_MODE && !isGoogleAuthConfigured();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -90,10 +96,16 @@ export default async function ProductDetailPage({
         <ProductFaqList items={product.faqs} locale={locale} />
       </section>
 
-      <section className="mt-10">
+      <section className="mt-10 space-y-6">
         <h2 className="mb-3 text-xl font-semibold">
           {locale === "ar" ? "مراجعات المجتمع" : "Community reviews"}
         </h2>
+        <ReviewCompose
+          productId={product.id}
+          locale={locale}
+          isSignedIn={Boolean(session?.user)}
+          allowPilotName={allowPilotName}
+        />
         {product.publishedReviews.length === 0 ? (
           <p className="text-sm text-slate-300">
             {locale === "ar"
@@ -107,7 +119,7 @@ export default async function ProductDetailPage({
                 key={r.id}
                 className="sian-glass rounded-xl p-4"
               >
-                <ReviewCard review={r} locale={locale} />
+                <ReviewCard review={r} locale={locale} reviewId={r.id} />
               </li>
             ))}
           </ul>
@@ -148,6 +160,7 @@ function ProductFaqList({
 function ReviewCard({
   review,
   locale,
+  reviewId,
 }: {
   review: {
     rating: number;
@@ -157,6 +170,7 @@ function ReviewCard({
     displayName: string;
   };
   locale: string;
+  reviewId: string;
 }) {
   return (
     <>
@@ -172,9 +186,11 @@ function ReviewCard({
             {locale === "ar" ? "غير موثّق" : "Unverified"}
           </Badge>
         )}
-        <span className="text-slate-400">
-          {locale === "ar" ? "مفيد:" : "Helpful:"} {review.helpfulCount}
-        </span>
+        <ReviewHelpfulButton
+          reviewId={reviewId}
+          initialCount={review.helpfulCount}
+          locale={locale}
+        />
       </div>
       <p className="mt-2 text-sm text-slate-200">{review.body}</p>
     </>

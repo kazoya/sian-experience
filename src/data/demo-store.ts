@@ -54,6 +54,80 @@ export const DEMO_PRODUCT = {
   }>,
 };
 
+type DemoReviewRecord = (typeof DEMO_PRODUCT.reviews)[number] & {
+  moderationStatus: "pending" | "approved" | "rejected";
+  productId: string;
+};
+
+const demoReviews: DemoReviewRecord[] = [];
+const demoHelpfulVoters = new Map<string, Set<string>>();
+
+export function getDemoPublishedReviews(productId: string) {
+  return demoReviews.filter(
+    (r) => r.productId === productId && r.moderationStatus === "approved",
+  );
+}
+
+export function listDemoPendingReviews() {
+  return demoReviews.filter((r) => r.moderationStatus === "pending");
+}
+
+export function addDemoPendingReview(input: {
+  productId: string;
+  rating: number;
+  body: string;
+  locale: string;
+  displayName: string;
+  isVerifiedSample: boolean;
+}): string {
+  const id = `demo_review_${demoReviews.length + 1}`;
+  demoReviews.push({
+    id,
+    productId: input.productId,
+    rating: input.rating,
+    body: input.body,
+    locale: input.locale,
+    isVerifiedSample: input.isVerifiedSample,
+    helpfulCount: 0,
+    createdAt: new Date().toISOString(),
+    displayName: input.displayName,
+    moderationStatus: "pending",
+  });
+  return id;
+}
+
+export function moderateDemoReview(
+  reviewId: string,
+  status: "approved" | "rejected",
+): boolean {
+  const row = demoReviews.find((r) => r.id === reviewId);
+  if (!row) return false;
+  row.moderationStatus = status;
+  return true;
+}
+
+export function addDemoHelpfulVote(
+  reviewId: string,
+  voterKey: string | null,
+): { ok: true; helpfulCount: number; alreadyVoted: boolean } | null {
+  const row = demoReviews.find(
+    (r) => r.id === reviewId && r.moderationStatus === "approved",
+  );
+  if (!row) return null;
+  const key = voterKey ?? "anon";
+  let voters = demoHelpfulVoters.get(reviewId);
+  if (!voters) {
+    voters = new Set();
+    demoHelpfulVoters.set(reviewId, voters);
+  }
+  if (voters.has(key)) {
+    return { ok: true, helpfulCount: row.helpfulCount, alreadyVoted: true };
+  }
+  voters.add(key);
+  row.helpfulCount += 1;
+  return { ok: true, helpfulCount: row.helpfulCount, alreadyVoted: false };
+}
+
 export const DEMO_CAMPAIGN = {
   id: "camp_pilot_001",
   slug: "sian-neighborhood-experience-pilot-001",

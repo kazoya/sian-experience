@@ -7,7 +7,7 @@ import {
   reviews,
   profiles,
 } from "@/db/schema";
-import { DEMO_PRODUCT } from "@/data/demo-store";
+import { DEMO_PRODUCT, getDemoPublishedReviews } from "@/data/demo-store";
 
 export type ProductDetail = {
   id: string;
@@ -130,6 +130,16 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
 }
 
 function mapDemoProduct(): ProductDetail {
+  const approved = getDemoPublishedReviews(DEMO_PRODUCT.id);
+  const ratingDistribution = [0, 0, 0, 0, 0];
+  let sum = 0;
+  for (const r of approved) {
+    const idx = Math.min(5, Math.max(1, r.rating)) - 1;
+    ratingDistribution[idx]++;
+    sum += r.rating;
+  }
+  const avgRating = approved.length > 0 ? sum / approved.length : 0;
+
   return {
     id: DEMO_PRODUCT.id,
     slug: DEMO_PRODUCT.slug,
@@ -149,9 +159,18 @@ function mapDemoProduct(): ProductDetail {
     isTestData: DEMO_PRODUCT.isTestData,
     variants: DEMO_PRODUCT.variants,
     faqs: DEMO_PRODUCT.faqs,
-    avgRating: 0,
-    ratingDistribution: [0, 0, 0, 0, 0],
-    publishedReviews: [],
+    avgRating,
+    ratingDistribution,
+    publishedReviews: approved.map((r) => ({
+      id: r.id,
+      rating: r.rating,
+      body: r.body,
+      locale: r.locale,
+      isVerifiedSample: r.isVerifiedSample,
+      helpfulCount: r.helpfulCount,
+      createdAt: new Date(r.createdAt),
+      displayName: r.displayName,
+    })),
   };
 }
 

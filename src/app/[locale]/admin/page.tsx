@@ -89,6 +89,18 @@ export default async function AdminDashboardPage({
       <section className="mt-8 flex flex-wrap gap-3">
         <Link
           className="rounded-md bg-cyan-500/20 px-3 py-2 text-sm text-cyan-100 hover:bg-cyan-500/30"
+          href={`/${locale}/admin/moderation`}
+        >
+          {locale === "ar" ? "اعتماد المراجعات" : "Review moderation"}
+        </Link>
+        <Link
+          className="rounded-md border border-white/15 px-3 py-2 text-sm hover:bg-white/5"
+          href="/api/admin/export/metrics"
+        >
+          {locale === "ar" ? "تصدير مؤشرات CSV" : "Export metrics CSV"}
+        </Link>
+        <Link
+          className="rounded-md bg-cyan-500/20 px-3 py-2 text-sm text-cyan-100 hover:bg-cyan-500/30"
           href={`/api/admin/qr/sample_demo_01?format=pdf&locale=${locale}`}
         >
           {locale === "ar" ? "تنزيل ملصق QR تجريبي PDF" : "Download sample QR label PDF"}
